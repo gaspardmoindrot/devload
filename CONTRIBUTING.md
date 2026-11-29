@@ -10,9 +10,22 @@ Open an issue with the bug form. Include your devload and macOS versions, what y
 
 devload deliberately does a few things: show which dev project uses memory, and get out of the way. Before you write a feature, open an issue to talk about it. "Show everything Activity Monitor shows" is out of scope.
 
+## Setup
+
+You need macOS 26, Xcode 26 and Rust 1.85 or later. Fork the repo, then:
+
+```sh
+git clone https://github.com/<you>/devload.git
+cd devload
+make test
+```
+
+`cbindgen` (`cargo install cbindgen --locked`) is only needed if you change the C ABI.
+
 ## Code
 
-- `make test` must pass. It runs the Rust tests, a C ABI smoke test and the Swift tests.
+- `make test` must pass.
+- CI runs Clippy with warnings as errors: `cargo clippy --release --manifest-path core/Cargo.toml --all-targets -- -D warnings`. It runs the Rust tests, a C ABI smoke test and the Swift tests.
 - If you change the popover or the icon, run `make snapshots` and attach the before/after PNGs to the pull request. They are drawn from sample data, so they're safe to share.
 - If you change the C ABI (`core/src/ffi.rs`), regenerate the header with `make header` and commit it.
 - New code comes with tests. To see what the tests cover:
